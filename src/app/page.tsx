@@ -1,103 +1,147 @@
-import Image from "next/image";
+// app/yahoo/page.tsx
+"use client";
 
-export default function Home() {
+import React from "react";
+
+export const SITE_CONFIG = {
+  siteKey: "yahoo",
+  title: "Yahoo — Hassan",
+  heroTitle: "Top Headlines from Hassan News",
+  news: [
+    {
+      title: "Hassan launches new web project in Next.js",
+      img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      title: "Hassan wins award for essay writing at division level",
+      img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      title: "UI/UX tips from Hassan for modern developers",
+      img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      title: "Hassan’s students secure top ranks in exams",
+      img: "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=600&q=80"
+    }
+  ],
+  trending: ["Next.js 15", "Tailwind CSS", "Hassan Dev", "AI Tools", "Freelancing"]
+};
+
+const Header: React.FC = () => (
+  <header className="bg-purple-700 text-white px-6 py-4 flex items-center justify-between">
+    <h1 className="text-2xl font-bold">Yahoo Hassan</h1>
+    <input
+      type="text"
+      placeholder="Search Hassan news..."
+      className="px-3 py-2 rounded-md w-1/2 text-black"
+    />
+    <button className="bg-white text-purple-700 px-4 py-2 rounded-md font-semibold">
+      Sign In
+    </button>
+  </header>
+);
+
+const Hero: React.FC<{ config: typeof SITE_CONFIG }> = ({ config }) => (
+  <section className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <h2 className="text-4xl font-bold mb-4">{config.heroTitle}</h2>
+      <p className="text-gray-600">
+        Stay updated with the latest from Hassan’s world of technology, teaching,
+        and innovation.
+      </p>
+    </div>
+    <img
+      src={config.news[0].img}
+      alt={config.news[0].title}
+      className="rounded-lg shadow-md w-full h-64 object-cover"
+    />
+  </section>
+);
+
+const NewsCard: React.FC<{ title: string; img: string }> = ({ title, img }) => (
+  <div className="bg-white rounded-lg shadow-md overflow-hidden">
+    <img src={img} alt={title} className="w-full h-40 object-cover" />
+    <div className="p-4">
+      <h3 className="font-bold">{title}</h3>
+    </div>
+  </div>
+);
+
+const NewsGrid: React.FC<{ config: typeof SITE_CONFIG }> = ({ config }) => (
+  <main className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+    {config.news.map((n, i) => (
+      <NewsCard key={i} {...n} />
+    ))}
+  </main>
+);
+
+const Sidebar: React.FC<{ trending: string[] }> = ({ trending }) => (
+  <aside className="max-w-7xl mx-auto px-6 py-10">
+    <div className="bg-gray-100 rounded-lg p-6 shadow-md">
+      <h3 className="font-bold text-lg mb-4">Trending on Hassan Yahoo</h3>
+      <ul className="space-y-2">
+        {trending.map((t, i) => (
+          <li key={i} className="text-blue-600">
+            #{t}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </aside>
+);
+
+const Footer: React.FC = () => (
+  <footer className="bg-purple-800 text-gray-200 mt-10">
+    <div className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+      <div>
+        <h4 className="font-bold mb-3">Hassan Yahoo Info</h4>
+        <ul className="space-y-2">
+          <li>About Hassan</li>
+          <li>Contact</li>
+          <li>Careers</li>
+        </ul>
+      </div>
+      <div>
+        <h4 className="font-bold mb-3">News Categories</h4>
+        <ul className="space-y-2">
+          <li>Technology</li>
+          <li>Education</li>
+          <li>World</li>
+        </ul>
+      </div>
+      <div>
+        <h4 className="font-bold mb-3">Services</h4>
+        <ul className="space-y-2">
+          <li>Mail Hassan</li>
+          <li>Finance</li>
+          <li>Sports</li>
+        </ul>
+      </div>
+      <div>
+        <h4 className="font-bold mb-3">Help</h4>
+        <ul className="space-y-2">
+          <li>Support</li>
+          <li>Privacy</li>
+          <li>Terms</li>
+        </ul>
+      </div>
+    </div>
+    <div className="text-center text-sm py-4 border-t border-purple-600">
+      © {new Date().getFullYear()} Yahoo Hassan
+    </div>
+  </footer>
+);
+
+export default function Page() {
+  const config = SITE_CONFIG;
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      <Header />
+      <Hero config={config} />
+      <NewsGrid config={config} />
+      <Sidebar trending={config.trending} />
+      <Footer />
     </div>
   );
 }
